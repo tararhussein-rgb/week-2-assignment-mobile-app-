@@ -2,27 +2,33 @@ import 'package:community_hub_directory/models/listing.dart';
 import 'package:community_hub_directory/services/directory_service.dart';
 
 Future<void> main() async {
-final service = DirectoryService();
+  final service = DirectoryService();
 
-await service.loadSampleListings();
-service.printDirectoryReport();
+  // 1. Simulate data loading
+  await service.loadSampleListings();
 
-print('--- Search: "clinic" ---');
-_showResults(service.searchByName('clinic'));
+  // 2. Generate report
+  service.printDirectoryReport();
 
-print('--- Filter: Verified & Rating >= 4.6 ---');
-_showResults(service.filterListings(onlyVerified: true, minRating: 4.6));
+  // 3. Search by business name
+  print('--- Search: "clinic" ---');
+  _displayListings(service.searchByName('clinic'));
 
-print('--- Sort: Monthly Fee (Low to High) ---');
-_showResults(service.sortListings(sortBy: 'fee', descending: false));
+  // 4. Filter listings
+  print('--- Filter: Verified & Rating >= 4.6 ---');
+  _displayListings(service.filterListings(onlyVerified: true, minRating: 4.6));
+
+  // 5. Sort listings (monthly fee low to high)
+  print('--- Sort: Monthly Fee (Low to High) ---');
+  _displayListings(service.sortListings(sortBy: 'fee', descending: false));
 }
 
-void _showResults(List<Listing> listings) {
-if (listings.isEmpty) {
-print('No matching businesses found.\n');
-return;
-}
-for (final listing in listings) {
-print(listing.formatSummary());
-}
+void _displayListings(List<Listing> listings) {
+  if (listings.isEmpty) {
+    print('No matching businesses found.\n');
+    return;
+  }
+  for (final listing in listings) {
+    print(listing.formatSummary());
+  }
 }
